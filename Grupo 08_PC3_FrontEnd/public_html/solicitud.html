@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Consulta</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style_paciente.css">
+  <link rel="stylesheet" href="paciente.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* --- Estilos suaves y modernos --- */
+    select, input[type="date"], textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      font-size: 15px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    select:focus, input[type="date"]:focus, textarea:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+      outline: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Animación para mostrar el calendario suavemente */
+    .fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button.btn-primary {
+      background-color: #007bff;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button.btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Registrar nueva consulta</h1>
+    <nav>
+      <a href="Paciente.html">Volver al panel</a>
+      <a href="historial.html">Ver historial</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <form id="consultaForm" action="#" method="POST">
+        <!-- SÍNTOMAS -->
+        <label for="symptoms">Síntomas:</label>
+        <textarea id="symptoms" name="symptoms" placeholder="Describa sus síntomas..." required></textarea>
+
+        <!-- DETALLES ADICIONALES -->
+        <label for="details">Detalles adicionales:</label>
+        <textarea id="details" name="details" placeholder="Agrega información adicional (Opcional)"></textarea>
+
+        <!-- MÉDICO -->
+        <label for="doctor">Médico que desea consultar:</label>
+        <select id="doctor" name="doctor" required>
+          <option value="">Seleccione un médico...</option>
+          <option value="dr_perez">Dr. Pérez - Cardiología</option>
+          <option value="dra_ramirez">Dra. Ramírez - Pediatría</option>
+          <option value="dr_sanchez">Dr. Sánchez - Dermatología</option>
+        </select>
+
+        <!-- HORARIO: aparece cuando se elige médico -->
+        <div id="schedule-container" class="hidden">
+          <label for="schedule">Seleccione una fecha:</label>
+          <input type="date" id="schedule" name="schedule" min="">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar consulta</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // --- Mostrar calendario cuando se selecciona un médico ---
+    const doctorSelect = document.getElementById("doctor");
+    const scheduleContainer = document.getElementById("schedule-container");
+    const scheduleInput = document.getElementById("schedule");
+
+    doctorSelect.addEventListener("change", function () {
+      if (this.value) {
+        // Configura el mínimo (hoy)
+        const today = new Date().toISOString().split("T")[0];
+        scheduleInput.min = today;
+
+        // Muestra el calendario con efecto
+        scheduleContainer.classList.remove("hidden");
+        scheduleContainer.classList.add("fade-in");
+      } else {
+        // Oculta si se deselecciona el médico
+        scheduleContainer.classList.add("hidden");
+        scheduleContainer.classList.remove("fade-in");
+        scheduleInput.value = "";
+      }
+    });
+
+    // --- Al enviar el formulario ---
+    document.getElementById("consultaForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      Swal.fire({
+        icon: "success",
+        title: "Solicitud registrada correctamente",
+        text: "Su consulta ha sido enviada con éxito.",
+        showConfirmButton: false,
+        timer: 2500,
+        timerProgressBar: true
+      });
+
+      this.reset();
+      scheduleContainer.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

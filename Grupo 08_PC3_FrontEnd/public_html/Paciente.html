@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del Paciente</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style_paciente.css">
+  <link rel="stylesheet" href="paciente.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* === Tarjetas del resumen general === */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      padding: 25px 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      color: #0077cc;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+    }
+
+    /* Botón de historial dentro de la tarjeta */
+    .btn-ver {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #0077cc;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-ver:hover {
+      background-color: #005fa3;
+    }
+
+    /* Ajustes de sección */
+    main section {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 id="welcomeText">Bienvenido, Paciente</h1>
+    <nav>
+      <a href="solicitud.html">Nueva consulta</a>
+      <a href="index.html" id="logoutLink">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Resumen general</h2>
+      <p>Aquí verás tus estadísticas y accesos rápidos.</p>
+
+      <div class="dashboard">
+        <div class="card">
+          <h3>🧾 Consultas realizadas</h3>
+          <p id="consultasCount">3</p>
+        </div>
+
+        <div class="card">
+          <h3>💬 Respuestas pendientes</h3>
+          <p id="pendientesCount">1</p>
+        </div>
+
+        <div class="card">
+          <h3>🩹 Próxima cita</h3>
+          <p id="proximaCita">12/11/2025</p>
+        </div>
+
+        <div class="card">
+          <h3>📅 Historial médico</h3>
+          <a href="historial.html" class="btn-ver">Ver historial</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/patient.js" defer></script>
+
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // === Mostrar saludo personalizado ===
+    document.addEventListener("DOMContentLoaded", () => {
+      const nombreGuardado = localStorage.getItem("nombrePaciente");
+      if (nombreGuardado) {
+        document.getElementById("welcomeText").textContent = `👋 Bienvenido, ${nombreGuardado}`;
+      }
+
+      // Simulación temporal de estadísticas
+      document.getElementById("consultasCount").textContent = "3";
+      document.getElementById("pendientesCount").textContent = "1";
+      document.getElementById("proximaCita").textContent = "12/11/2025";
+    });
+
+    // === Cerrar sesión: limpia nombre almacenado ===
+    document.getElementById("logoutLink").addEventListener("click", () => {
+      localStorage.removeItem("nombrePaciente");
+    });
+  </script>
+</body>
+</html>
